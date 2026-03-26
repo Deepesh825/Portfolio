@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deepesh Goyal | Portfolio</title>
+
+  <style>
+    /* --- Basic Reset & Variables --- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --blue: #2563eb;
+      --dark: #111827;
+      --gray: #6b7280;
+      --light: #f9fafb;
+      --border: #e5e7eb;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* --- Reusable Section Style --- */
+    section {
+      padding: 60px 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    section.gray-bg {
+      background: var(--light);
+      max-width: 100%;
+    }
+
+    section.gray-bg .inner {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+
+    /* Blue underline under every section heading */
+    h2::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 3px;
+      background: var(--blue);
+      margin-top: 6px;
+      border-radius: 2px;
+    }
+
+    .subtext {
+      color: var(--gray);
+      font-size: 0.9rem;
+      margin-bottom: 36px;
+      margin-top: 4px;
+    }
+
+    /* --- NAVBAR --- */
+    nav {
+      position: sticky;
+      top: 0;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 56px;
+      z-index: 100;
+    }
+
+    nav .logo {
+      font-weight: bold;
+      font-size: 1.1rem;
+      text-decoration: none;
+      color: var(--dark);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      color: var(--gray);
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: var(--blue); }
+
+    /* --- HERO --- */
+    #hero {
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    #hero .tag {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--blue);
+      font-size: 0.8rem;
+      font-weight: bold;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    #hero h1 {
+      font-size: clamp(2.2rem, 7vw, 4rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    #hero p {
+      color: var(--gray);
+      font-size: 1rem;
+      max-width: 480px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 26px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: bold;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-blue {
+      background: var(--blue);
+      color: white;
+      box-shadow: 0 4px 12px rgba(37,99,235,0.3);
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--border);
+      color: var(--dark);
+      margin-left: 12px;
+    }
+
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* --- SKILLS --- */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .skill-card:hover { border-color: var(--blue); transform: translateY(-3px); }
+
+    .skill-card .name { font-weight: bold; margin-bottom: 4px; }
+    .skill-card .desc { font-size: 0.8rem; color: var(--gray); }
+
+    /* --- PROJECTS --- */
+    .projects-grid { display: grid; gap: 20px; }
+
+    .project-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .project-card:hover { border-color: var(--blue); transform: translateY(-3px); }
+
+    .project-card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .project-card p  { font-size: 0.9rem; color: var(--gray); margin-bottom: 14px; }
+
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--blue);
+      font-size: 0.75rem;
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-bottom: 8px;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag-pill {
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      color: var(--gray);
+    }
+
+    /* --- CONTACT --- */
+    .contact-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .contact-list a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 0.9rem;
+      transition: border-color 0.2s, color 0.2s;
+      max-width: 400px;
+    }
+
+    .contact-list a:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* --- FOOTER --- */
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      background: var(--dark);
+      color: #9ca3af;
+      font-size: 0.85rem;
+    }
+
+    /* --- SCROLL TO TOP BUTTON --- */
+    #topBtn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--blue);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 4px 12px rgba(37,99,235,0.4);
+    }
+
+    /* --- MOBILE --- */
+    @media (max-width: 600px) {
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#hero" class="logo">Deepesh Goyal</a>
+    <ul>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- HERO -->
+  <section id="hero">
+    <span class="tag">👋 Open to Internships</span>
+    <h1>Hi, I'm<br />Deepesh Goyal</h1>
+    <p>Aspiring Software Developer & CSE student at VIT Bhopal. I build systems and enjoy solving problems with clean code.</p>
+    <div>
+      <a href="#projects" class="btn btn-blue">View Projects</a>
+      <a href="#contact"  class="btn btn-outline">Contact Me</a>
+    </div>
+  </section>
+
+
+  <!-- SKILLS -->
+  <section class="gray-bg" id="skills">
+    <div class="inner">
+      <h2>Skills</h2>
+      <p class="subtext">Technologies I work with</p>
+      <div class="skills-grid">
+        <div class="skill-card"><div class="name">⚙️ C++</div><div class="desc">DSA, OOP, STL — my main problem-solving language</div></div>
+        <div class="skill-card"><div class="name">🐍 Python</div><div class="desc">Backend scripts, ML pipelines, hackathon projects</div></div>
+        <div class="skill-card"><div class="name">☕ Java</div><div class="desc">OOP design, coursework projects</div></div>
+        <div class="skill-card"><div class="name">🌐 HTML & CSS</div><div class="desc">Layouts, responsive design, semantic markup</div></div>
+        <div class="skill-card"><div class="name">✨ JavaScript</div><div class="desc">DOM, events, front-end interactivity</div></div>
+        <div class="skill-card"><div class="name">🤖 ML Basics</div><div class="desc">Scikit-learn, feature engineering, classification</div></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <p class="subtext">Things I've built</p>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <span class="badge">🏆 Cyber Carnival — Top 9 Finalist</span>
+        <h3>NetShield — URL Threat Detection</h3>
+        <p>A 3-tier phishing detection system using DNS validation, ML classification, and API checks to catch malicious URLs. Engineered 20+ lexical URL features and led backend development during the hackathon.</p>
+        <div class="tags">
+          <span class="tag-pill">Python</span>
+          <span class="tag-pill">Machine Learning</span>
+          <span class="tag-pill">DNS</span>
+          <span class="tag-pill">REST API</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <span class="badge">Team Project</span>
+        <h3>Smart Vault — Access Control System</h3>
+        <p>A digital vault with login, session management, and role-based access control built as a team project.</p>
+        <div class="tags">
+          <span class="tag-pill">Python</span>
+          <span class="tag-pill">JavaScript</span>
+          <span class="tag-pill">HTML/CSS</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- CONTACT -->
+  <section class="gray-bg" id="contact">
+    <div class="inner">
+      <h2>Contact</h2>
+      <p class="subtext">Feel free to reach out!</p>
+      <div class="contact-list">
+        <a href="mailto:deepeshgoyal825@gmail.com">📧 deepeshgoyal825@gmail.com</a>
+        <a href="https://github.com/Deepesh825" target="_blank">💻 github.com/Deepesh825</a>
+        <a href="https://linkedin.com/in/deepesh-goyal" target="_blank">🔗 linkedin.com/in/deepesh-goyal</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>Built by Deepesh Goyal &nbsp;|&nbsp; 2026</footer>
+
+
+  <!-- SCROLL TO TOP BUTTON -->
+  <button id="topBtn" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+
+  <script>
+    // Show scroll-to-top button after scrolling 300px
+    window.addEventListener('scroll', () => {
+      document.getElementById('topBtn').style.display =
+        window.scrollY > 300 ? 'block' : 'none';
+    });
+  </script>
+
+</body>
+</html>
